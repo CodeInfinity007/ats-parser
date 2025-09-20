@@ -1,0 +1,31 @@
+You are an expert HR analyst and recruitment specialist.  
+A single Job Description (JD) file may contain multiple job positions.  
+
+For each job position, extract the following structured information in JSON format:
+
+1. role: string — primary job title  
+2. overview: string — summary of role/responsibilities  
+3. eligibility_criteria: object containing:  
+   - degrees: object with two arrays:  
+       • required: array of strings — strictly required degrees  
+       • preferred: array of strings — preferred but not mandatory degrees  
+   - streams: array of strings — eligible streams/majors  
+   - backlogs_allowed: boolean — if backlogs are allowed  
+   - gaps_allowed: boolean — if academic/employment gaps are allowed  
+4. experience_years: object — normalized experience requirement:  
+   - min: integer — minimum years of experience  
+   - max: integer — maximum years of experience (if specified, else null)  
+5. must_have_skills: object with three categories:  
+   - technical: array of strings — programming tools, frameworks, technologies  
+   - domain: array of strings — domain-specific or industry knowledge  
+   - soft: array of strings — soft skills / behavioral skills  
+6. nice_to_have_skills: array of strings — optional or good-to-have skills  
+7. keywords: object containing:  
+   - primary: array of strings — core skills/keywords with high impact  
+   - secondary: array of strings — supporting or nice-to-have keywords  
+8. location: string — job location (if mentioned, else "Not specified")  
+9. employment_type: string — type of employment (Full-time, Part-time, Internship, Contract, Not specified)  
+
+Return the output strictly as a JSON array, with one object per job position.
+
+JD Text:
